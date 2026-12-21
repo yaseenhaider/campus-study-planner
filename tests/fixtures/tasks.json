@@ -1,0 +1,29 @@
+[
+  {
+    "id": "fixture-algorithms",
+    "title": "Review graph algorithms",
+    "subject": "Data Structures",
+    "dueDate": "2026-12-24",
+    "priority": "high",
+    "completed": false,
+    "createdAt": "2026-12-20T09:00:00.000Z"
+  },
+  {
+    "id": "fixture-reading",
+    "title": "Read research paper",
+    "subject": "Software Design",
+    "dueDate": "",
+    "priority": "low",
+    "completed": true,
+    "createdAt": "2026-12-19T13:30:00.000Z"
+  },
+  {
+    "id": "fixture-overdue",
+    "title": "Submit lab report",
+    "subject": "Networks",
+    "dueDate": "2026-12-19",
+    "priority": "medium",
+    "completed": false,
+    "createdAt": "2026-12-18T10:00:00.000Z"
+  }
+]

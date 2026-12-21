@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6f2">
+    <meta name="description" content="Plan your coursework, keep deadlines visible, and make time to study.">
+    <title>Studyflow — Campus Study Planner</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="./" aria-label="Studyflow home">
+          <span class="brand-mark" aria-hidden="true">s</span>
+          <span>studyflow<span class="brand-period">.</span></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list" aria-label="Task filters">
+          <button class="nav-item is-active" data-filter="all" type="button">
+            <span class="nav-icon" aria-hidden="true">▦</span> Overview
+          </button>
+          <button class="nav-item" data-filter="active" type="button">
+            <span class="nav-icon" aria-hidden="true">◷</span> In progress
+          </button>
+          <button class="nav-item" data-filter="completed" type="button">
+            <span class="nav-icon" aria-hidden="true">✓</span> Completed
+          </button>
+        </nav>
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✦</span>
+          <p class="note-title">Small steps count.</p>
+          <p class="note-copy">One focused session at a time gets you closer to your goals.</p>
+        </div>
+        <p class="sidebar-foot">MADE FOR YOUR NEXT BIG THING</p>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <span class="date-label" id="today-label"></span>
+          <span class="local-badge"><span aria-hidden="true">●</span> Saved on this device</span>
+        </header>
+
+        <section class="welcome">
+          <div>
+            <p class="eyebrow">YOUR STUDY SPACE</p>
+            <h1>Make room for <em>what matters.</em></h1>
+            <p class="welcome-copy">A little structure goes a long way. What are you working on?</p>
+          </div>
+          <button class="primary-button" id="open-task-form" type="button">
+            <span aria-hidden="true">＋</span> Add a task
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <article class="stat-card stat-card-total">
+            <span class="stat-icon" aria-hidden="true">▤</span>
+            <p class="stat-label">Total tasks</p>
+            <p class="stat-value" id="stat-total">0</p>
+            <p class="stat-hint">on your list</p>
+          </article>
+          <article class="stat-card stat-card-open">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <p class="stat-label">In progress</p>
+            <p class="stat-value" id="stat-active">0</p>
+            <p class="stat-hint">one step at a time</p>
+          </article>
+          <article class="stat-card stat-card-done">
+            <span class="stat-icon" aria-hidden="true">✓</span>
+            <p class="stat-label">Completed</p>
+            <p class="stat-value" id="stat-completed">0</p>
+            <p class="stat-hint">look at you go</p>
+          </article>
+          <article class="stat-card stat-card-overdue">
+            <span class="stat-icon" aria-hidden="true">!</span>
+            <p class="stat-label">Overdue</p>
+            <p class="stat-value" id="stat-overdue">0</p>
+            <p class="stat-hint">ready for a fresh plan</p>
+          </article>
+        </section>
+
+        <section class="task-section" aria-labelledby="task-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR PLAN</p>
+              <h2 id="task-heading">Study tasks <span class="task-count" id="task-count">0</span></h2>
+            </div>
+            <label class="search-box">
+              <span class="sr-only">Search tasks</span>
+              <span aria-hidden="true">⌕</span>
+              <input id="task-search" type="search" placeholder="Search tasks..." autocomplete="off">
+            </label>
+          </div>
+          <div class="task-toolbar" aria-label="Filter tasks">
+            <button class="filter-chip is-selected" data-filter="all" type="button">All tasks</button>
+            <button class="filter-chip" data-filter="active" type="button">In progress</button>
+            <button class="filter-chip" data-filter="completed" type="button">Completed</button>
+          </div>
+          <div id="task-list" class="task-list" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state">
+            <span class="empty-illustration" aria-hidden="true">✳</span>
+            <h3 id="empty-title">Your next chapter starts here.</h3>
+            <p id="empty-copy">Add a task to turn that to-do list into a plan you can follow.</p>
+            <button class="text-button" id="empty-add-task" type="button">Create your first task <span aria-hidden="true">→</span></button>
+          </div>
+        </section>
+        <p class="storage-notice" id="storage-notice" role="status"></p>
+      </main>
+    </div>
+
+    <dialog class="task-dialog" id="task-dialog" aria-labelledby="dialog-title">
+      <form id="task-form" novalidate>
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">MAKE A PLAN</p>
+            <h2 id="dialog-title">Add a study task</h2>
+          </div>
+          <button class="icon-button" id="close-task-form" type="button" aria-label="Close dialog">×</button>
+        </div>
+        <label class="form-field">
+          <span>Task name <span class="required-mark">*</span></span>
+          <input name="title" maxlength="100" required placeholder="e.g. Review chapter 4">
+        </label>
+        <label class="form-field">
+          <span>Subject <span class="optional-mark">OPTIONAL</span></span>
+          <input name="subject" maxlength="60" placeholder="e.g. Data Structures">
+        </label>
+        <div class="form-row">
+          <label class="form-field">
+            <span>Due date <span class="optional-mark">OPTIONAL</span></span>
+            <input name="dueDate" type="date">
+          </label>
+          <label class="form-field">
+            <span>Priority</span>
+            <select name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancel-task-form" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Add task <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>
