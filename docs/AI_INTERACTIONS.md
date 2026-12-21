@@ -40,3 +40,8 @@ This log records the AI-assisted project work and provides suggested prompts and
 - Ensure each screenshot visibly shows enough context to identify the prompt/output and is readable.
 - Keep any private tokens, account details, or unrelated personal information out of screenshots.
 - Update captions and filenames above to match the evidence actually captured.
+
+## Captured evidence
+
+- `05-app-preview.png` — “Local rendering of the completed Campus Study Planner dashboard.”
+- `04-pipeline.png` — “GitHub Actions run showing lint and test success, build success, and the deployment step blocked because Pages is not yet enabled.”
